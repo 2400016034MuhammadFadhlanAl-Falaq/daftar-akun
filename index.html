@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Register | Care Connect</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --green-dark: #2f5f45;
+      --green-moss: #6fa47c;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--green-dark), var(--green-moss));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: var(--white);
+      width: 100%;
+      max-width: 480px;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .register-type {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .register-type button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      border: 2px solid var(--green-moss);
+      background: white;
+      color: var(--green-dark);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .register-type button.active {
+      background: var(--green-moss);
+      color: white;
+    }
+
+    label {
+      font-size: 14px;
+      color: var(--green-dark);
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      margin-bottom: 16px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    button.submit {
+      width: 100%;
+      padding: 12px;
+      background: var(--green-moss);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button.submit:hover {
+      background: var(--green-dark);
+    }
+
+    .info {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Daftar Akun</h1>
+  <div class="subtitle">Pilih jenis akun yang akan dibuat</div>
+
+  <div class="register-type">
+    <button id="personalBtn" class="active" onclick="setRegister('personal')">Akun Pribadi</button>
+    <button id="familyBtn" onclick="setRegister('family')">Akun Keluarga</button>
+  </div>
+
+  <form>
+    <label>Nama Lengkap</label>
+    <input type="text" placeholder="Masukkan nama lengkap" />
+
+    <label id="idLabel">Nomor KTP</label>
+    <input type="text" id="idInput" placeholder="Masukkan Nomor KTP" />
+
+    <label>Email / Nomor HP</label>
+    <input type="text" placeholder="Masukkan email atau nomor HP" />
+
+    <label>Password</label>
+    <input type="password" placeholder="Buat password" />
+
+    <label>Konfirmasi Password</label>
+    <input type="password" placeholder="Ulangi password" />
+
+    <div class="info" id="infoText">
+      Akun pribadi digunakan untuk pengguna usia 17+ tahun.
+    </div>
+
+    <button class="submit" type="submit">Daftar</button>
+  </form>
+</div>
+
+<script>
+  function setRegister(type) {
+    const personalBtn = document.getElementById('personalBtn');
+    const familyBtn = document.getElementById('familyBtn');
+    const label = document.getElementById('idLabel');
+    const input = document.getElementById('idInput');
+    const info = document.getElementById('infoText');
+
+    if (type === 'personal') {
+      personalBtn.classList.add('active');
+      familyBtn.classList.remove('active');
+      label.innerText = 'Nomor KTP';
+      input.placeholder = 'Masukkan Nomor KTP';
+      info.innerText = 'Akun pribadi digunakan untuk pengguna usia 17+ tahun.';
+    } else {
+      familyBtn.classList.add('active');
+      personalBtn.classList.remove('active');
+      label.innerText = 'Nomor Kartu Keluarga (KK)';
+      input.placeholder = 'Masukkan Nomor KK';
+      info.innerText = 'Akun keluarga digunakan untuk anak <17 tahun dan lansia.';
+    }
+  }
+</script>
+
+</body>
+</html>
+
